@@ -1,0 +1,565 @@
++<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>January-6(part-1)</title>
+    <style>
+/*Task-6*/
+#target-section {
+            padding: 50px;
+            border: 2px solid #ccc;
+            margin-top: 20px;
+            background-color: white;
+            transition: background-color 0.3s ease; 
+        }
+        /*Task-11*/
+         #myParagraph { 
+            padding: 15px; 
+            border: 1px solid #ddd; 
+            background: #f9f9f9;
+            font-size: 1.2rem;
+        }
+        /*Task-12*/
+        .message { color: #d9534f; font-weight: bold; margin-top: 5px; }
+    /*Task-17*/
+     #myBox {
+            width: 200px;
+            height: 100px;
+            background-color: #f4f4f4;
+            border: 2px solid #333; 
+            margin-bottom: 20px;
+            transition: border-width 0.2s ease; 
+        }
+/*Task-18*/
+#url-display { font-family: monospace; color: #d9534f; font-weight: bold; }
+ /*Task-20*/
+ #myText {
+            font-size: 1.2rem;
+            padding: 20px;
+            border: 1px solid #ccc;
+          transition: word-spacing 0.3s ease;
+        }
+        /*Task-21*/
+         button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background: #efa0a0;
+            color: white;
+        }
+        /*Task-22*/
+        .counter-container { font-family: sans-serif; margin-top: 10px; }
+        .count-value { font-weight: bold; color: #007bff; }
+        /*Task-24*/
+         #message-box {
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            pointer-events: none; 
+        }
+/*Task-25*/
+ #mainHeader {
+            background-color: #d760e7;
+            color: white;
+            height: 80px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: height 0.4s ease-in-out; 
+        }
+ </style>
+</head>
+<body>
+    <h3>Task-1</h3>
+    <div class="container">
+        <h2 id="greeting">Loading greeting...</h2>
+    </div> 
+        <script>
+    const greetingElement = document.getElementById("greeting");
+const currentHour = new Date().getHours();
+
+let greeting;
+
+if (currentHour < 12) {
+    greeting = "Good Morning!";
+} else if (currentHour < 18) {
+    greeting = "Good Afternoon!";
+} else {
+    greeting = "Good Evening!";
+}
+greetingElement.textContent = greeting;
+</script><hr>
+<h3>Task-2</h3>
+<h1>Java Script</h1>
+  <p>The Programming Language of the Web</p> 
+    <button id="colorButton">Change Heading Color</button>
+   <script>
+    const btn = document.getElementById('colorButton');
+
+btn.addEventListener('click', () => {
+    const headings = document.querySelectorAll('h1, h2');
+    headings.forEach(heading => {
+        heading.style.color = 'blue'; 
+    });
+});
+
+   </script><hr>
+   <h3>Task-3</h3>
+   <input type="text" id="userInput" placeholder="Type something and press Enter">
+    <p id="displayMessage"></p>
+    <script>
+        const inputField = document.getElementById('userInput');
+const messageDisplay = document.getElementById('displayMessage');
+
+inputField.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        const text = inputField.value;
+        messageDisplay.textContent = `You entered: ${text}`;
+        inputField.value = '';
+    }
+});
+
+    </script><hr>
+    <h3>Task-4</h3>
+     <h1>Detecting Your Browser...</h1>
+    <div id="browser-display">Unknown</div>
+
+    <script>
+        function displayBrowser() {
+            const display = document.getElementById('browser-display');
+            if (navigator.userAgentData && navigator.userAgentData.brands) {
+                const realBrand = navigator.userAgentData.brands.find(b => 
+                    !b.brand.includes("Not") && b.brand !== "Chromium"
+                ) || navigator.userAgentData.brands[0];
+                
+                display.textContent = realBrand.brand;
+            } 
+            else {
+                const ua = navigator.userAgent;
+                let name = "Unknown Browser";
+
+                if (ua.includes("Firefox")) name = "Mozilla Firefox";
+                else if (ua.includes("Edge") || ua.includes("Edg")) name = "Microsoft Edge";
+                else if (ua.includes("Chrome")) name = "Google Chrome";
+                else if (ua.includes("Safari")) name = "Apple Safari";
+
+                display.textContent = name;
+            }
+        }
+        window.onload = displayBrowser;
+    </script><hr>
+    <h3>Task-5</h3>
+      <p id="textParagraph">This is a paragraph with dynamic spacing.</p>
+    
+    <button onclick="increaseSpacing()">Increase Spacing</button>
+    <button onclick="resetSpacing()">Reset</button>
+
+    <script>
+        function increaseSpacing() {
+            const para = document.getElementById("textParagraph");
+                   para.style.letterSpacing = "5px";
+        }
+
+        function resetSpacing() {
+            const para = document.getElementById("textParagraph");
+                    para.style.letterSpacing = "normal";
+        }
+    </script><hr>
+    <h3>Task-6</h3>
+    <h1>Selective Color Change</h1>
+    <p>This button only affects the section below.</p>
+    <button onclick="changeSectionColor()">Change Section Color</button>
+    <div id="target-section">
+        <h2>This is the target section</h2>
+        <p>Clicking the button above will change my background color only.</p>
+    </div>
+
+    <script>
+        function changeSectionColor() {
+                      const section = document.getElementById('target-section');
+                section.style.backgroundColor = 'lightblue';
+        }
+    </script><hr>
+    <h3>Task-7</h3>
+     <h1>Link Counter Example</h1>
+    <p>Below are some sample links:</p>
+    <ul>
+        <li><a href="https://google.com">Google</a></li>
+        <li><a href="https://github.com">GitHub</a></li>
+        <li><a href="https://stackoverflow.com">Stack Overflow</a></li>
+    </ul>
+    <button onclick="showLinkCount()">Count Links</button>
+    <p id="result"></p>
+    <script>
+        function showLinkCount() {
+            const totalLinks = document.links.length;
+            document.getElementById("result").innerText = 
+                "Total links on this page: " + totalLinks;
+        }
+        </script><hr>
+        <h3>Task-8</h3>
+ <h2>Live Text Reverser</h2>    
+    <label for="textInput">Type here:</label>
+       <input type="text" id="textInput" placeholder="Enter text..." oninput="reverseLive()">
+ <p><strong>Reversed Text:</strong> <span id="reversedResult"></span></p>
+<script>
+        function reverseLive() {
+            const userInput = document.getElementById("textInput").value;
+            const reversed = userInput.split("").reverse().join("");
+            document.getElementById("reversedResult").textContent = reversed;
+        }
+    </script><hr>
+    <h3>Task-9</h3>
+     <h3>My Shopping List</h3>
+    <ul id="myList">
+        <li>Apples</li>
+        <li>Bananas</li>
+        <li>Oranges</li>
+    </ul>
+
+    <button onclick="hideFirstItem()">Hide First Item</button>
+
+    <script>
+        function hideFirstItem() {
+            const firstItem = document.querySelector("#myList li");
+            if (firstItem) {
+                firstItem.style.display = "none";
+            }
+        }
+    </script><hr>
+    <h3>Task-10</h3>
+    <h1>Display Dimensions</h1>
+    
+    <p><strong>Total Screen Size:</strong> 
+       <span id="screen-size" class="stat">0 x 0</span> px</p>
+    
+    <p><strong>Available Screen (excluding taskbars):</strong> 
+       <span id="avail-size" class="stat">0 x 0</span> px</p>
+
+    <p><strong>Current Browser Viewport:</strong> 
+       <span id="viewport-size" class="stat">0 x 0</span> px</p>
+
+    <script>
+        function updateDimensions() {
+            const totalW = screen.width;
+            const totalH = screen.height;
+            document.getElementById('screen-size').textContent = `${totalW} x ${totalH}`;
+            const availW = screen.availWidth;
+            const availH = screen.availHeight;
+            document.getElementById('avail-size').textContent = `${availW} x ${availH}`;
+            const viewW = window.innerWidth;
+            const viewH = window.innerHeight;
+            document.getElementById('viewport-size').textContent = `${viewW} x ${viewH}`;
+        }
+        window.onload = updateDimensions;
+         window.onresize = updateDimensions;
+    </script><hr>
+    <h3>Task-11</h3>
+     <h2>Change Text Direction</h2>
+    
+    <p id="myParagraph">This is a paragraph. In 2026, you can easily toggle its direction using JavaScript.</p>
+    <button onclick="setLTR()">Left-to-Right (LTR)</button>
+    <button onclick="setRTL()">Right-to-Left (RTL)</button>
+    <script>
+        const para = document.getElementById("myParagraph");
+        function setLTR() {
+            para.style.direction = "ltr";
+            para.style.textAlign = "left";
+        }
+        function setRTL() {
+            para.style.direction = "rtl";
+            para.style.textAlign = "right";
+        }
+    </script><hr>
+    <h3>Task-12</h3>
+    <label for="username">Username:</label>
+    <input type="text" id="username" placeholder="Click here then click away">
+    <div id="statusMessage" class="message"></div>
+    <script>
+        const inputField = document.getElementById('username');
+        const display = document.getElementById('statusMessage');
+        inputField.addEventListener('blur', () => {
+            if (inputField.value === "") {
+                display.textContent = "Field is empty! Please enter a value.";
+            } else {
+                display.textContent = "Input saved successfully.";
+            }
+        });
+        inputField.addEventListener('focus', () => {
+            display.textContent = "";
+        });
+    </script><hr>
+    <h3>Task-13</h3>
+    <p>Paragraph 1 (Odd)</p>
+    <p>Paragraph 2 (Even)</p>
+    <p>Paragraph 3 (Odd)</p>
+    <p>Paragraph 4 (Even)</p>
+    <p>Paragraph 5 (Odd)</p>
+    <button onclick="colorEvenParagraphs()">Color Even Paragraphs</button>
+<script>
+        function colorEvenParagraphs() {
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach((p, index) => {
+                if ((index + 1) % 2 === 0) {
+                    p.style.color = "red";
+                }
+            });
+        }
+    </script><hr>
+    <h3>Task-14</h3>
+<h1>Page Image Counter</h1>
+    <img src="flow3.jpg" alt="Sample 1">
+    <img src="r-1.jpg" alt="Sample 2">
+    <img src="bird6.jpg" alt="Sample 3">
+    <p id="imageCountDisplay">Calculating images...</p>
+    <script>
+        window.onload = function() {
+           const count = document.images.length;
+            document.getElementById("imageCountDisplay").textContent = 
+                "Total images on this page: " + count;
+        };
+    </script><hr>
+    <h3>Task-15</h3>
+      <p id="toggleText">Click the button to change my case.</p>
+    
+    <button onclick="toggleCase()">Toggle Uppercase/Lowercase</button>
+
+    <script>
+        function toggleCase() {
+            const element = document.getElementById("toggleText");
+            const currentText = element.innerText;
+            if (currentText === currentText.toUpperCase()) {
+                element.innerText = currentText.toLowerCase();
+            } else {
+                element.innerText = currentText.toUpperCase();
+            }
+        }
+    </script><hr>
+    <h3>Task-16</h3>
+      <div id="formContainer">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" id="userName" placeholder="Your Name" required><br><br>
+            <input type="email" id="userEmail" placeholder="Your Email" required><br><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <div id="thankYouMessage">
+        <h3>Thank you!</h3>
+        <p>Your submission has been received on <span id="currentDate"></span>.</p>
+    </div>
+    <script>
+        const form = document.getElementById('contactForm');
+        const formContainer = document.getElementById('formContainer');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+        const dateSpan = document.getElementById('currentDate');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            formContainer.style.display = 'none';
+            thankYouMessage.style.display = 'block';
+            dateSpan.textContent = new Date().toLocaleDateString();
+        });
+    </script><hr>
+    <h3>Task-17</h3>
+    <div id="myBox"></div>
+    <button onclick="changeBorder('5px')">Thin Border (5px)</button>
+    <button onclick="changeBorder('15px')">Thick Border (15px)</button>
+    <button onclick="changeBorder('2px')">Reset</button>
+    <script>
+        function changeBorder(width) {
+            const box = document.getElementById("myBox");
+            box.style.borderWidth = width;
+        }
+    </script><hr>
+    <h3>Task-18</h3>
+     <h2>Current Page Address:</h2>
+    <p id="url-display">Loading URL...</p>
+ <script>
+        const currentUrl = window.location.href;
+        document.getElementById('url-display').textContent = currentUrl;
+    </script><hr>
+    <h3>Task-19</h3>
+     <h3>Form Reset Example</h3>
+    <label for="targetInput">Target Input:</label>
+    <input type="text" id="targetInput" value="Reset me!">
+    <br><br>
+    <label for="otherInput">Other Input:</label>
+    <input type="text" id="otherInput" value="Keep me!">
+    <br><br>
+    <button onclick="resetSpecificField()">Reset Only Target Input</button>
+    <script>
+        function resetSpecificField() {
+          const inputToReset = document.getElementById('targetInput');
+            inputToReset.value = "";
+            inputToReset.focus();
+        }
+    </script><hr>
+    <h3>Task-20</h3>
+      <p id="myText">This is a paragraph with adjustable word spacing.</p>
+    <button onclick="addSpacing()">Add Extra Spacing</button>
+    <button onclick="resetSpacing()">Reset Spacing</button>
+    <script>
+        function addSpacing() {
+            const para = document.getElementById("myText");
+            para.style.wordSpacing = "20px";
+        }
+        function resetSpacing() {
+            const para = document.getElementById("myText");
+            para.style.wordSpacing = "normal";
+        }
+    </script><hr>
+    <h3>Task-21</h3>
+     <h1 id="colorCode">Current Color: #FFFFFF</h1>
+    <button onclick="changeBgRandomly()">Change Background Color</button>
+
+    <script>
+        function changeBgRandomly() {
+            const randomColor = "#" + Math.random().toString(16).slice(2, 8).padEnd(6, '0');
+            document.body.style.backgroundColor = randomColor;
+            document.getElementById("colorCode").textContent = `Current Color: ${randomColor.toUpperCase()}`;
+        }
+    </script><hr>
+    <h3>Task-22</h3>
+    <label for="textInput">Enter text:</label>
+    <input type="text" id="textInput" placeholder="Type here...">
+
+    <div class="counter-container">
+        Characters (excluding spaces): <span id="charCount" class="count-value">0</span>
+    </div>
+
+    <script>
+        const inputField = document.getElementById('textInput');
+        const display = document.getElementById('charCount');
+        inputField.addEventListener('input', () => {
+            const originalValue = inputField.value;
+            const noSpaces = originalValue.replace(/\s/g, "");
+            display.textContent = noSpaces.length;
+        });
+    </script><hr>
+    <h3>Task-23</h3>
+    <h2>User Registration</h2>
+    <form>
+        <input type="text" placeholder="First Name"><br><br>
+        <input type="text" placeholder="Last Name"><br><br>
+        <input type="email" placeholder="Email Address"><br><br>
+        <button type="button" onclick="hideInputs()">Hide All Input Fields</button>
+    </form>
+    <script>
+        function hideInputs() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.style.display = 'none';
+            });
+        }
+    </script><hr>
+    <h3>Task-24</h3>
+     <div id="message-box">Click anywhere on this page!</div>
+    <script>
+        document.addEventListener('click', (event) => {
+            const x = event.clientX;
+            const y = event.clientY;
+            const display = document.getElementById('message-box');
+            display.innerHTML = `You clicked at <strong>X: ${x}, Y: ${y}</strong><br>Time: ${new Date().toLocaleTimeString()}`;
+            console.log("Global click detected at:", x, y);
+        });
+    </script><hr>
+    <h3>Task-25</h3>
+    <header id="mainHeader">
+        <h1>My Website Header</h1>
+    </header>
+
+    <div style="padding: 20px;">
+        <button onclick="expandHeader()">Expand Header (200px)</button>
+        <button onclick="shrinkHeader()">Shrink Header (80px)</button>
+    </div>
+
+    <script>
+        const header = document.getElementById('mainHeader');
+        function expandHeader() {
+         header.style.height = "200px";
+        }
+        function shrinkHeader() {
+            header.style.height = "80px";
+        }
+    </script><hr>
+     <h3>Task-26</h3>
+    <input type="text" 
+       id="decimalInput" 
+       oninput="validate(this)" 
+       placeholder="Enter numbers only">
+
+<script>
+function validate(input) {
+  input.value = input.value
+    .replace(/[^0-9.]/g, '')     
+    .replace(/(\..*?)\..*/g, '$1'); 
+}
+</script><hr>
+<h3>Task-27</h3>
+<input type="text" id="myInput" value="Text to copy">
+<button onclick="copyToClipboard()">Copy Text</button>
+<script>
+async function copyToClipboard() {
+  const copyText = document.getElementById("myInput");
+  try {
+      await navigator.clipboard.writeText(copyText.value);
+       alert("Copied to clipboard: " + copyText.value);
+  } catch (err) {
+    console.error("Failed to copy text: ", err);
+  }
+}
+</script><hr>
+<h3>Task-28</h3>
+<form id="myForm">
+  <input type="text" name="user">
+  <input type="password" name="pass">
+  <select name="country"><option>USA</option></select>
+  <button type="submit">Submit</button>
+</form>
+<p>Total elements in this form: <span id="formCount">0</span></p>
+<script>
+  const myForm = document.getElementById("myForm");
+  document.getElementById("formCount").textContent = myForm.elements.length;
+</script><hr>
+<h3>Task-29</h3>
+<div style="border: 2px solid black; padding: 10px; margin: 5px;">Box 1</div>
+<div style="border: 2px solid blue; padding: 10px; margin: 5px;">Box 2</div>
+<button onclick="toggleBorders()">Toggle Borders</button>
+<script>
+function toggleBorders() {
+  const allDivs = document.querySelectorAll('div');
+  allDivs.forEach(div => {
+      if (div.style.border === 'none') {
+          div.style.border = '2px solid black'; 
+    } else {
+      div.style.border = 'none';
+    }
+  });
+}
+</script><hr>
+<h3>Task-30</h3>
+<p id="visitMessage">Loading visit history...</p>
+<script>
+  function trackLastVisit() {
+    const displayElement = document.getElementById('visitMessage');
+    const lastVisit = localStorage.getItem('lastVisitedTime');    
+    if (lastVisit) {
+      displayElement.textContent = "Your last visit was on: " + lastVisit;
+    } else {
+          displayElement.textContent = "Welcome! This is your first visit.";
+    }
+    const currentTime = new Date().toLocaleString(); 
+    localStorage.setItem('lastVisitedTime', currentTime);
+  }
+  window.onload = trackLastVisit;
+</script>
+
+
+
+
+</body>
+</html>
